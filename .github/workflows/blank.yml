@@ -13,14 +13,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p PicScramble
-          curl -L --fail \
-            --http1.1 \
-            --retry 5 \
-            --retry-all-errors \
-            --retry-delay 3 \
-            -H "Accept: application/vnd.github.raw" \
-            -o PicScramble/index.html \
-            https://api.github.com/repos/iris10086/pic-scramble/contents/index.html
+          git clone --depth 1 https://github.com/iris10086/pic-scramble.git /tmp/pic-scramble
+          cp /tmp/pic-scramble/index.html PicScramble/index.html
           test -s PicScramble/index.html
       - name: Create iOS shell files
         run: |
