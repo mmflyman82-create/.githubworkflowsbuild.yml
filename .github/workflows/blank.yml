@@ -13,10 +13,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p PicScramble
-          curl -L --fail -o PicScramble/index.html \
+          curl -L --fail \
+            --http1.1 \
+            --retry 5 \
+            --retry-all-errors \
+            --retry-delay 3 \
+            -o PicScramble/index.html \
             https://raw.githubusercontent.com/iris10086/pic-scramble/main/index.html
           test -s PicScramble/index.html
-
       - name: Create iOS shell files
         run: |
           set -euo pipefail
