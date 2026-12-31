@@ -18,8 +18,9 @@ jobs:
             --retry 5 \
             --retry-all-errors \
             --retry-delay 3 \
+            -H "Accept: application/vnd.github.raw" \
             -o PicScramble/index.html \
-            https://raw.githubusercontent.com/iris10086/pic-scramble/main/index.html
+            https://api.github.com/repos/iris10086/pic-scramble/contents/index.html
           test -s PicScramble/index.html
       - name: Create iOS shell files
         run: |
